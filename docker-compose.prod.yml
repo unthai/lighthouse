@@ -1,0 +1,29 @@
+services:
+  lighthouse:
+    build: .
+    container_name: lighthouse-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - DATABASE_URL=postgresql://dashboard_user:Rk7mXp3wQn9sVfL2jYhT8cBd5eAg1uZo@postgres:5432/lighthouse
+      - SHOPIFY_APP_URL=https://lighthouse.unth.ai
+      - NODE_ENV=production
+      - PORT=3000
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.lighthouse.rule=Host(`lighthouse.unth.ai`)
+      - traefik.http.routers.lighthouse.entrypoints=websecure
+      - traefik.http.routers.lighthouse.tls=true
+      - traefik.http.routers.lighthouse.tls.certresolver=mytlschallenge
+      - traefik.http.routers.lighthouse-http.rule=Host(`lighthouse.unth.ai`)
+      - traefik.http.routers.lighthouse-http.entrypoints=web
+      - traefik.http.routers.lighthouse-http.middlewares=redirect-to-https
+      - traefik.http.services.lighthouse.loadbalancer.server.port=3000
+    networks:
+      - default
+
+networks:
+  default:
+    external: true
+    name: root_default

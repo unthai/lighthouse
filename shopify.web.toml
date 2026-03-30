@@ -1,0 +1,7 @@
+[commands]
+dev = "npx remix vite:dev"
+build = "npx remix vite:build"
+
+[roles]
+frontend = true
+backend = true

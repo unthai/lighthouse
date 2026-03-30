@@ -1,0 +1,47 @@
+name = "Project Lighthouse"
+# IMPORTANT: client_id must be filled in from Shopify Partner Dashboard.
+# Go to: https://partners.shopify.com → Apps → Project Lighthouse → API credentials → Client ID
+# Replace the placeholder below with your actual Client ID before running `npx shopify app config push`.
+client_id = "YOUR_SHOPIFY_CLIENT_ID"
+application_url = "https://lighthouse.unth.ai"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "rgm0e1-u1.myshopify.com"
+
+[access_scopes]
+scopes = "read_products,write_products,read_metaobjects,read_content,write_metafields"
+
+[auth]
+redirect_urls = [
+  "https://lighthouse.unth.ai/auth/callback",
+  "https://lighthouse.unth.ai/auth/shopify/callback",
+  "https://lighthouse.unth.ai/api/auth/callback"
+]
+
+[webhooks]
+api_version = "2025-10"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/create"]
+  uri = "/webhooks"
+
+  [[webhooks.subscriptions]]
+  topics = ["products/update"]
+  uri = "/webhooks"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/data_request"]
+  uri = "/webhooks/customers/data_request"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/redact"]
+  uri = "/webhooks/customers/redact"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["shop/redact"]
+  uri = "/webhooks/shop/redact"
+
+[pos]
+embedded = false

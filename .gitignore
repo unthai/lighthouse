@@ -1,0 +1,17 @@
+node_modules
+.DS_Store
+*.log
+.env
+.shopify
+build
+public/build
+.cache
+dev.sqlite
+dev.sqlite-journal
+*.sqlite
+*.sqlite-journal
+.vercel
+dist
+.env.local
+.env.*.local
+shopify.app.project-lighthouse.toml

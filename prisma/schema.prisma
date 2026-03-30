@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// SECURITY NOTE: OAuth access tokens are stored in plaintext.
+// This is the default Shopify app template pattern and is acceptable for development.
+// For production at scale, consider:
+//   Option A: Encrypt accessToken at application layer (SESSION_ENCRYPTION_KEY env var)
+//   Option B: Migrate to PostgreSQL with column-level encryption
+//   Option C: Use Shopify's managed session storage
+
+// Required by Shopify App Session Storage
+model Session {
+  id            String    @id
+  shop          String
+  state         String
+  isOnline      Boolean   @default(false)
+  scope         String?
+  expires       DateTime?
+  accessToken   String
+  userId        BigInt?
+  firstName     String?
+  lastName      String?
+  email         String?
+  accountOwner  Boolean   @default(false)
+  locale        String?
+  collaborator  Boolean?  @default(false)
+  emailVerified Boolean?  @default(false)
+}
+
+model AuditResult {
+  id                 String   @id @default(cuid())
+  productId          String
+  productTitle       String
+  shopDomain         String
+  score              Int
+  scoreBreakdownJson String
+  gapsJson           String
+  topMutationsJson   String
+  ucpManifestFound   Boolean  @default(false)
+  llmsTxtFound       Boolean  @default(false)
+  geminiAnalysis     String?
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([shopDomain, productId])
+}
+
+model SimGymResult {
+  id           String   @id @default(cuid())
+  productId    String
+  shopDomain   String
+  personasJson String
+  overallScore Int
+  createdAt    DateTime @default(now())
+
+  @@index([shopDomain, productId])
+}
+
+model BatchAudit {
+  id                String   @id @default(cuid())
+  shopDomain        String
+  status            String   @default("PENDING") // PENDING, RUNNING, COMPLETED, FAILED
+  totalProducts     Int      @default(0)
+  completedProducts Int      @default(0)
+  failedProducts    Int      @default(0)
+  averageScore      Float?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  items             BatchAuditItem[]
+
+  @@index([shopDomain])
+}
+
+model BatchAuditItem {
+  id           String     @id @default(cuid())
+  batchId      String
+  batch        BatchAudit @relation(fields: [batchId], references: [id])
+  productId    String
+  productTitle String     @default("")
+  score        Int?
+  status       String     @default("PENDING") // PENDING, RUNNING, COMPLETED, FAILED, SKIPPED
+  errorMessage String?
+  createdAt    DateTime   @default(now())
+
+  @@index([batchId])
+}
+
+model MutationLog {
+  id           String   @id @default(cuid())
+  shopDomain   String
+  productId    String
+  mutationText String
+  success      Boolean
+  userErrors   String?
+  createdAt    DateTime @default(now())
+
+  @@index([shopDomain, productId])
+}

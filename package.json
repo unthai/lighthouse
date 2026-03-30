@@ -1,0 +1,46 @@
+{
+  "name": "project-lighthouse",
+  "private": true,
+  "version": "1.0.0",
+  "description": "AI Readability Auditor for Shopify Products — UCP 2026-01-11",
+  "scripts": {
+    "build": "remix vite:build",
+    "start": "remix-serve ./build/server/index.js",
+    "dev": "shopify app dev",
+    "config:link": "shopify app config link",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "shopify": "shopify",
+    "setup": "prisma generate && prisma migrate deploy",
+    "db:migrate": "prisma migrate dev",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.20.0"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.22.0",
+    "@remix-run/node": "^2.16.0",
+    "@remix-run/react": "^2.16.0",
+    "@remix-run/serve": "^2.16.0",
+    "@shopify/app-bridge-react": "^4.1.9",
+    "@shopify/polaris": "^13.9.0",
+    "@shopify/shopify-app-remix": "^3.7.0",
+    "@shopify/shopify-app-session-storage-prisma": "^5.1.1",
+    "@google/generative-ai": "^0.21.0",
+    "@react-pdf/renderer": "^4.1.6",
+    "isbot": "^5.1.17",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@remix-run/dev": "^2.16.0",
+    "@types/react": "^18.2.73",
+    "@types/react-dom": "^18.2.23",
+    "prisma": "^5.22.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.11",
+    "vite-tsconfig-paths": "^5.1.4"
+  }
+}
