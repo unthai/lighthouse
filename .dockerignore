@@ -1,0 +1,12 @@
+node_modules
+build
+.git
+.env
+*.sqlite
+*.sqlite-journal
+prisma/dev.sqlite
+prisma/dev.sqlite-journal
+screenshots
+*.md
+.claude
+.shopify

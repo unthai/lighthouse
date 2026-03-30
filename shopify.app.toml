@@ -1,8 +1,5 @@
 name = "Project Lighthouse"
-# IMPORTANT: client_id must be filled in from Shopify Partner Dashboard.
-# Go to: https://partners.shopify.com → Apps → Project Lighthouse → API credentials → Client ID
-# Replace the placeholder below with your actual Client ID before running `npx shopify app config push`.
-client_id = "YOUR_SHOPIFY_CLIENT_ID"
+client_id = "8b0529828ece8f81ee6d797df9e75b01"
 application_url = "https://lighthouse.unth.ai"
 embedded = true
 
