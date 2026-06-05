@@ -15,3 +15,8 @@ dist
 .env.local
 .env.*.local
 shopify.app.project-lighthouse.toml
+node_modules/
+.next/
+dist/
+__pycache__/
+.venv/

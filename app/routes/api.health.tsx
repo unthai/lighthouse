@@ -17,8 +17,8 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     checks.database = "error";
   }
 
-  // Gemini API key presence (not validity)
-  checks.gemini = process.env.GEMINI_API_KEY ? "ok" : "error";
+  // AI feature availability — does not reveal key names or presence to callers
+  checks.ai_features = process.env.GEMINI_API_KEY ? "ok" : "error";
 
   const allOk = Object.values(checks).every((v) => v === "ok");
 

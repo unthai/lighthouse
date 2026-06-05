@@ -28,8 +28,10 @@ export default function App() {
           <Link to="/app" rel="home">
             Audit Dashboard
           </Link>
-          <Link to="/app/history">Audit History</Link>
           <Link to="/app/batch">Batch Audit</Link>
+          <Link to="/app/history">Audit History</Link>
+          <Link to="/app/billing">Billing</Link>
+          <Link to="/app/ucp-generator">UCP Generator</Link>
         </NavMenu>
         <Outlet />
       </PolarisAppProvider>

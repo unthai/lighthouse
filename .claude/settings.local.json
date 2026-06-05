@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:ucp.dev)",
+      "WebFetch(domain:developers.google.com)",
+      "WebFetch(domain:wearepresta.com)",
+      "WebFetch(domain:ucphub.ai)",
+      "WebFetch(domain:www.toolient.com)",
+      "WebFetch(domain:websiteaiscore.com)",
+      "Bash(cd:*)",
+      "WebFetch(domain:ucptools.dev)",
+      "mcp__claude_ai_Context7__resolve-library-id",
+      "mcp__plugin_context7_context7__resolve-library-id",
+      "mcp__plugin_context7_context7__query-docs",
+      "WebFetch(domain:shopify.dev)",
+      "WebFetch(domain:medium.com)",
+      "WebFetch(domain:github.com)"
+    ]
+  }
+}

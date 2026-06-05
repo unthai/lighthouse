@@ -34,6 +34,12 @@ export const loader = async ({ request, params }: LoaderFunctionArgs) => {
       completedProducts: batch.completedProducts,
       failedProducts: batch.failedProducts,
       averageScore: batch.averageScore,
+      lastCursor: batch.lastCursor,
+      totalStoreProducts: batch.totalStoreProducts,
+      hasMore:
+        batch.lastCursor !== null &&
+        batch.totalStoreProducts !== null &&
+        batch.totalProducts < batch.totalStoreProducts,
       createdAt: batch.createdAt.toISOString(),
       updatedAt: batch.updatedAt.toISOString(),
       items: batch.items.map((item) => ({
