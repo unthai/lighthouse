@@ -10,10 +10,10 @@ Shopify app running at `https://lighthouse.unth.ai`.
 Before starting, ensure you have:
 
 - **Shopify Partner account** at https://partners.shopify.com
-- **VPS** at `root@31.97.139.175` with Docker, Docker Compose, and Traefik already
+- **VPS** at `root@15.235.13.34` with Docker, Docker Compose, and Traefik already
   running (the existing setup used by root-dashboard-backend-1 and root-kado-next-1)
 - **GitHub repo** `unthai/lighthouse` — already created and contains this codebase
-- **Domain** `lighthouse.unth.ai` pointing to the VPS IP (`31.97.139.175`)
+- **Domain** `lighthouse.unth.ai` pointing to the VPS IP (`15.235.13.34`)
   — add an A record in your DNS provider if not already done
 - **SSH key** at `~/.ssh/dashboard-admin_id_ed25519` with access to the VPS
 - **Shopify CLI** installed locally: `npm install -g @shopify/cli@latest`
@@ -80,7 +80,7 @@ deploy. Run this once:
 ```bash
 ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
   -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl \
-  root@31.97.139.175 \
+  root@15.235.13.34 \
   "psql -U postgres -c \"CREATE DATABASE lighthouse OWNER dashboard_user;\""
 ```
 
@@ -134,7 +134,7 @@ Note: The hostname is `postgres` (Docker network alias), not `localhost`.
 rsync -avz \
   -e "ssh -i ~/.ssh/dashboard-admin_id_ed25519 -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl" \
   .env.production \
-  root@31.97.139.175:/root/lighthouse/.env
+  root@15.235.13.34:/root/lighthouse/.env
 ```
 
 The `docker-compose.prod.yml` uses `env_file: .env` to load this file.
@@ -156,7 +156,7 @@ rsync -avz --delete \
   --exclude='shopify.app.project-lighthouse.toml' \
   -e "ssh -i ~/.ssh/dashboard-admin_id_ed25519 -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl" \
   "/path/to/lighthouse/" \
-  "root@31.97.139.175:/root/lighthouse/"
+  "root@15.235.13.34:/root/lighthouse/"
 ```
 
 Replace `/path/to/lighthouse/` with your local project path.
@@ -166,7 +166,7 @@ Replace `/path/to/lighthouse/` with your local project path.
 ```bash
 ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
   -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl \
-  root@31.97.139.175 \
+  root@15.235.13.34 \
   "cd /root/lighthouse && docker compose -f docker-compose.prod.yml build && docker compose -f docker-compose.prod.yml up -d"
 ```
 
@@ -177,7 +177,7 @@ The build takes 3-5 minutes on first run (npm install + Prisma generate + Remix 
 ```bash
 ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
   -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl \
-  root@31.97.139.175 \
+  root@15.235.13.34 \
   "docker logs lighthouse-app --tail 30"
 ```
 
@@ -264,7 +264,7 @@ rsync -avz --delete \
   --exclude='shopify.app.project-lighthouse.toml' \
   -e "ssh -i ~/.ssh/dashboard-admin_id_ed25519 -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl" \
   "/path/to/lighthouse/" \
-  "root@31.97.139.175:/root/lighthouse/"
+  "root@15.235.13.34:/root/lighthouse/"
 ```
 
 ### 8.2 Rebuild and restart
@@ -272,7 +272,7 @@ rsync -avz --delete \
 ```bash
 ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
   -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl \
-  root@31.97.139.175 \
+  root@15.235.13.34 \
   "cd /root/lighthouse && docker compose -f docker-compose.prod.yml build && docker compose -f docker-compose.prod.yml up -d"
 ```
 
@@ -281,7 +281,7 @@ ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
 ```bash
 ssh -i ~/.ssh/dashboard-admin_id_ed25519 \
   -o ControlMaster=auto -o ControlPath=/tmp/ssh-ctrl \
-  root@31.97.139.175 \
+  root@15.235.13.34 \
   "docker logs lighthouse-app -f --tail 50"
 ```
 
@@ -307,7 +307,7 @@ If `curl -I https://lighthouse.unth.ai` returns a connection error:
 
 1. Check the container joined `root_default`: `docker inspect lighthouse-app | grep Networks`
 2. Check Traefik logs: `docker logs root-traefik-1 | grep lighthouse`
-3. Ensure DNS A record for `lighthouse.unth.ai` points to `31.97.139.175`
+3. Ensure DNS A record for `lighthouse.unth.ai` points to `15.235.13.34`
 
 ### App installs but redirects to error page
 
